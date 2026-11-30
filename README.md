@@ -23,6 +23,13 @@ Database: MySQL
 
 Router Integration: MikroTik (MAC Address Whitelisting)
 
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/frontend/public/images/KibaruaniAdminDash.png">
+    <source media="(prefers-color-scheme: light)" srcset="/frontend/public/images/KibaruaniAdminDash.png">
+    <img
+        alt="An Overview of the Admin Dashboard"
+        src="/frontend/public/images/Kibaruani.png">
+</picture>
 
 **🔧 INSTALLATION & SETUP**
 
