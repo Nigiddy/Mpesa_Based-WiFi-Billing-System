@@ -28,6 +28,7 @@ build/
 .idea/
 *.swp
 *.swo
+.kilo/
 
 # OS-specific files
 .DS_Store
