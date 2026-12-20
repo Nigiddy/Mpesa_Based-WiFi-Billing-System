@@ -23,7 +23,8 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@prisma/client": "^5.15.0",
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "axios": "^1.7.2",
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.2",
@@ -41,11 +42,11 @@
     "mysql2": "^3.9.7",
     "node-routeros": "^1.6.8",
     "pino": "^8.21.0",
-    "prisma": "^5.15.0",
     "rate-limit-redis": "^6.0.1",
     "ws": "^8.17.0"
   },
   "devDependencies": {
+    "@prisma/prisma7": "^7.10.1",
     "nodemon": "^3.1.2",
     "pino-pretty": "^11.0.0"
   }

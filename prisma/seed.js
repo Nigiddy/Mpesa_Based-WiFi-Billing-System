@@ -24,9 +24,12 @@
 
 require('dotenv').config();
 const { PrismaClient } = require('@prisma/client');
+const { PrismaMariaDb } = require('@prisma/adapter-mariadb');
 const bcrypt = require('bcryptjs');
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({
+  adapter: new PrismaMariaDb(process.env.DATABASE_URL),
+});
 
 // ── Configurable defaults ─────────────────────────────────────────────────────
 const ADMIN_EMAIL    = process.env.SEED_ADMIN_EMAIL    || 'admin@qonnect.com';
