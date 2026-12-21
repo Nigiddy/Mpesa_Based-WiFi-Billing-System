@@ -1,9 +1,10 @@
+require("dotenv").config();
 const bcrypt = require("bcryptjs");
 const prisma = require("../config/prismaClient");
 
 // AUTH-W1 FIX: Standardised to 12 rounds — matches seed.js and OWASP 2024+ recommendation.
 // Prefer environment variables over hard-coded values; change these before running.
-const email    = process.env.ADMIN_EMAIL    || "admin@example.com";
+const email    = process.env.ADMIN_EMAIL    || "admin@qonnect.com";
 const password = process.env.ADMIN_PASSWORD || "Admin@1234"; // ⚠️ Change before use!
 
 async function createAdmin() {
@@ -17,7 +18,7 @@ async function createAdmin() {
         await prisma.admin.upsert({
             where:  { email },
             update: { password: hashedPassword, updatedAt: new Date() },
-            create: { email, password: hashedPassword },
+            create: { email, password: hashedPassword, updatedAt: new Date() },
         });
 
         console.log(`✅ Admin account ready: ${email}`);
