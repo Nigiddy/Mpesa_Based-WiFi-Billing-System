@@ -48,18 +48,18 @@ CREATE TABLE IF NOT EXISTS `SystemSettings` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- ─── Admin.role — RBAC enum column (L-5) ─────────────────────────────────────
--- Add the enum type and column if not already present (db push may have done this).
+-- Add the enum column if not already present (db push may have done this).
 ALTER TABLE `Admin`
-    MODIFY COLUMN `role` ENUM('SUPER_ADMIN', 'VIEWER') NOT NULL DEFAULT 'SUPER_ADMIN';
+    ADD COLUMN `role` ENUM('SUPER_ADMIN', 'VIEWER') NOT NULL DEFAULT 'SUPER_ADMIN';
 
 -- ─── Payment.currency — explicit currency field (L-3) ────────────────────────
 ALTER TABLE `Payment`
-    MODIFY COLUMN `currency` VARCHAR(191) NOT NULL DEFAULT 'KES';
+    ADD COLUMN `currency` VARCHAR(191) NOT NULL DEFAULT 'KES';
 
 -- ─── Payment.planKey — store plan key at initiation (L-7) ───────────────────
 -- Column is nullable so existing rows without a plan key are unaffected.
 ALTER TABLE `Payment`
-    MODIFY COLUMN `planKey` VARCHAR(191) NULL;
+    ADD COLUMN `planKey` VARCHAR(191) NULL;
 
 -- ─── Payment — additional composite indexes ───────────────────────────────────
 -- Recreate with canonical names; DROP IF EXISTS + CREATE is the safest pattern
