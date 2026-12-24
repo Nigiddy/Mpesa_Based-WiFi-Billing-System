@@ -171,7 +171,7 @@ async function getMikrotikClient() {
 
       // When the connection dies, clear the singleton so the next call reconnects
       client.on("error", (err) => {
-        console.error("❌ MikroTik connection error:", err.message);
+        console.error("❌ MikroTik connection error:", err);
         _client = null;
       });
       client.on("close", () => {
@@ -184,7 +184,7 @@ async function getMikrotikClient() {
       _client = client;
       return _client;
     } catch (err) {
-      console.error("❌ MikroTik connect failed:", err.message);
+      console.error("❌ MikroTik connect failed:", err);
       _client = null;
       return null;
     } finally {
@@ -205,7 +205,7 @@ async function closeMikrotikConnection() {
       await _client.close();
       console.log("✅ MikroTik connection closed gracefully.");
     } catch (err) {
-      console.error("⚠️  Error closing MikroTik connection:", err.message);
+      console.error("⚠️  Error closing MikroTik connection:", err);
     } finally {
       _client = null;
     }
@@ -229,6 +229,9 @@ async function closeMikrotikConnection() {
 async function ensureHotspotProfiles() {
   const client = await getMikrotikClient();
   if (!client) {
+    if (MIKROTIK_ENABLED) {
+      return { success: false, error: "MikroTik connection not established" };
+    }
     console.log("ℹ️  MikroTik disabled — skipping profile setup.");
     return { success: true, mode: "dev" };
   }
@@ -281,7 +284,7 @@ async function ensureHotspotProfiles() {
 
     return { success: true, profiles: results };
   } catch (err) {
-    console.error("❌ MikroTik profile setup failed:", err.message);
+    console.error("❌ MikroTik profile setup failed:", err);
     logAudit("mikrotik_profile_setup_error", { error: err.message });
     return { success: false, error: err.message };
   }
@@ -384,7 +387,7 @@ async function whitelistMAC(macAddress, timeLabel, pkg = null) {
     console.log(`✅ Hotspot user created: ${mac} [${timeLabel}]`);
     return { success: true, message: `Whitelisted ${mac}` };
   } catch (err) {
-    console.error("❌ MikroTik whitelist error:", err.message);
+    console.error("❌ MikroTik whitelist error:", err);
     logAudit("mac_whitelist_error", { macAddress: mac, timeLabel, error: err.message });
     // Invalidate the singleton so the next call reconnects
     if (err.message.includes("timed out") || err.message.includes("closed")) {
@@ -477,7 +480,7 @@ async function disconnectByMac(macAddress) {
     logAudit("mac_disconnected", { macAddress: mac });
     return { success: true, message: `Disconnected ${mac}` };
   } catch (err) {
-    console.error("❌ MikroTik disconnect error:", err.message);
+    console.error("❌ MikroTik disconnect error:", err);
     logAudit("mac_disconnect_error", { macAddress: mac, error: err.message });
     if (err.message.includes("timed out") || err.message.includes("closed")) {
       _client = null;
@@ -529,7 +532,7 @@ async function disconnectAllUsers() {
     console.log(`✅ Disconnected ${count} active sessions`);
     return { success: true, message: `Disconnected ${count} users` };
   } catch (err) {
-    console.error("❌ disconnectAllUsers error:", err.message);
+    console.error("❌ disconnectAllUsers error:", err);
     if (err.message.includes("timed out") || err.message.includes("closed")) {
       _client = null;
     }
@@ -574,7 +577,7 @@ async function getActiveSessions() {
 
     return { success: true, macs, devices };
   } catch (err) {
-    console.error("❌ getActiveSessions error:", err.message);
+    console.error("❌ getActiveSessions error:", err);
     if (err.message.includes("timed out") || err.message.includes("closed")) {
       _client = null;
     }
@@ -608,6 +611,9 @@ async function getActiveDevices() {
 async function getStatus() {
   const client = await getMikrotikClient();
   if (!client) {
+    if (MIKROTIK_ENABLED) {
+      return { success: false, error: "MikroTik connection not established", data: { status: "error" } };
+    }
     return { success: true, data: { status: "ok", connectedUsers: 0, mode: "dev" } };
   }
 
@@ -627,7 +633,7 @@ async function getStatus() {
       },
     };
   } catch (err) {
-    console.error("❌ MikroTik getStatus error:", err.message);
+    console.error("❌ MikroTik getStatus error:", err);
     if (err.message.includes("timed out") || err.message.includes("closed")) {
       _client = null;
     }
