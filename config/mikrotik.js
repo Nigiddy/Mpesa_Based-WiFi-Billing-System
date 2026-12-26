@@ -239,7 +239,7 @@ async function ensureHotspotProfiles() {
   try {
     // Fetch all existing profiles once (avoids N round-trips for the exists check)
     const existing = await withTimeout(
-      client.write(["/ip/hotspot/user-profile/print"]),
+      client.write(["/ip/hotspot/user/profile/print"]),
       4000,
       "ensureHotspotProfiles/print"
     );
@@ -260,7 +260,7 @@ async function ensureHotspotProfiles() {
       const found = existingByName.get(profileName);
       if (found) {
         await withTimeout(
-          client.write(["/ip/hotspot/user-profile/set"], {
+          client.write(["/ip/hotspot/user/profile/set"], {
             ".id": found[".id"],
             ...profileParams,
           }),
@@ -270,7 +270,7 @@ async function ensureHotspotProfiles() {
         console.log(`✅ MikroTik profile '${profileName}' updated (rate-limit=${rateLimit}, idle=${idleFmt})`);
       } else {
         await withTimeout(
-          client.write(["/ip/hotspot/user-profile/add"], {
+          client.write(["/ip/hotspot/user/profile/add"], {
             name: profileName,
             ...profileParams,
           }),
